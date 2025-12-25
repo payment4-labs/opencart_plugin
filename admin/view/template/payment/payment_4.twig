@@ -1,0 +1,89 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="float-end">
+        <button type="submit" form="form-payment" data-bs-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa-solid fa-save"></i></button>
+        <a href="{{ back }}" data-bs-toggle="tooltip" title="{{ button_back }}" class="btn btn-light"><i class="fa fa-reply"></i></a></div>
+      <h1>{{ heading_title }}</h1>
+      <ol class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+        <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}"> {{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    <div class="card">
+      <div class="card-header"><i class="fa-solid fa-pencil"></i> {{ text_edit }}</div>
+      <div class="card-body">
+        <form id="form-payment" action="{{ save }}" method="post" data-oc-toggle="ajax">
+          <div class="row mb-3">
+            <label class="col-sm-2 control-label" for="input-pin">{{ entry_pin }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="payment_payment_4_pin" value="{{ payment_payment_4_pin }}" placeholder="{{ entry_pin }}" id="input-pin" class="form-control" />
+              <div id="error-pin" class="invalid-feedback">{{ error_pin }}</div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label class="col-sm-2 control-label" for="input-order-status">{{ entry_order_status }}</label>
+            <div class="col-sm-10">
+              <select name="payment_payment_4_order_status_id" id="input-order-status" class="form-select">
+                {% for order_status in order_statuses %}
+                  <option value="{{ order_status.order_status_id }}"{% if order_status.order_status_id == payment_payment_4_order_status_id %} selected{% endif %}>{{ order_status.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label class="col-sm-2 control-label" for="input-status">{{ entry_status }}</label>
+            <div class="col-sm-10">
+              <div class="form-check form-switch form-switch-lg">
+                <input type="hidden" name="payment_payment_4_status" value="0"/>
+                <input type="checkbox" name="payment_payment_4_status" value="1" id="input-status" class="form-check-input"{% if payment_payment_4_status %} checked{% endif %}/>
+              </div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label class="col-sm-2 control-label" for="input-sandbox">{{ entry_sandbox }}</label>
+            <div class="col-sm-10">
+              <div class="form-check form-switch form-switch-lg">
+                <input type="hidden" name="payment_payment_4_sandbox" value="0"/>
+                <input type="checkbox" name="payment_payment_4_sandbox" value="1" id="input-sandbox" class="form-check-input"{% if payment_payment_4_sandbox %} checked{% endif %}/>
+              </div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label class="col-sm-2 control-label" for="input-sort-order">{{ entry_sort_order }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="payment_payment_4_sort_order" value="{{ payment_payment_4_sort_order }}" placeholder="{{ entry_sort_order }}" id="input-sort-order" class="form-control" />
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label class="col-sm-2 control-label" for="developer">{{ text_support }}</label>
+            <div class="col-sm-10">
+              <span id="developer"><a href="https://payment4.com" title="{{ text_support_title }}" target="_blank">{{ text_payment_4 }}</a></span>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  function limitValue(input) {
+    if (input.value < 0) {
+      input.value = 0;
+    } else if (input.value > 99) {
+      input.value = 99;
+    }else if (input.value === "0") { // Check if value is "0" as a string
+      input.value = ""; // Clear the value
+    }
+  }
+</script>
+{{ footer }} 
